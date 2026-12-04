@@ -1,5 +1,3 @@
-# AnyDB
-
 [![AnyDB.run](https://x-0.kdns.fr/3Q8JMT5itQyUJcKl-RGRCQAfTBYMu21XH5QmTqGm0cg)](https://anydb.run)
 
 纯 Rust 编写、基于 TiKV 构建的分布式多协议数据库，原生兼容 PostgreSQL 19、MariaDB 13、Oracle 与 Valkey 9。
