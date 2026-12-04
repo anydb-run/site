@@ -1,6 +1,6 @@
 # AnyDB
 
-[![anydb.run](https://raw.gitcode.com/anydb/site/raw/main/res/minify/badge_site.svg)](https://anydb.run)
+[![anydb.run](https://fastly.jsdelivr.net/gh/anydb-run/site@b9ee33a777ef681fbb21a2190425d8026713d6fb/res/minify/badge_site.svg)](https://anydb.run)
 
 纯 Rust 编写、基于 TiKV 构建的分布式多协议数据库，原生兼容 PostgreSQL 19、MariaDB 13、Oracle 与 Valkey 9。
 
