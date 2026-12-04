@@ -2,6 +2,9 @@
   "name": "@anydb/site",
   "private": true,
   "type": "module",
+  "scripts": {
+    "icon:sync": "bun ./tool/iconSync.js"
+  },
   "workspaces": [
     "tool/githook"
   ],
