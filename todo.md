@@ -2,6 +2,12 @@
 
 核心观点是，需要被 SEO 的部分，放到静态页面，不需要 SEO 的部分，做成 web 组件的 js，加载（比如语言选择）
 
+pug 放到 ./src/pug
+
+用 page.nt 配置 markdown 和 pug 模板的映射
+
+自动扫描 pug 用了哪些自定义组件，生成的 html 中自动 import 对应的 js
+
 输出目录为 dist，配置 gitignore
 
 url 路径类似  域名/语言/xxx
