@@ -1,0 +1,4 @@
+#!/usr/bin/env -S bun
+import svgMinifyHook from './svgMinify.js'
+
+await svgMinifyHook()

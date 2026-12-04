@@ -1,0 +1,8 @@
+{
+  "name": "@anydb/githook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "../githookSet.js"
+  }
+}
