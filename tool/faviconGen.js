@@ -4,13 +4,15 @@ import { join, relative, resolve } from 'node:path'
 import write from '@3-/write'
 import {
   IconTransformationType,
-  generateFaviconFiles,
+  generateDesktopFaviconFiles,
   generateFaviconHtml,
-  initFaviconIconSettings,
+  generateTouchIconFiles,
+  generateWebAppManifestIconFiles,
+  initFaviconIconSettings
 } from '@realfavicongenerator/generate-favicon'
 import {
   getNodeImageAdapter,
-  loadAndConvertToSvg,
+  loadAndConvertToSvg
 } from '@realfavicongenerator/image-adapter-node'
 import { MINIFY_DIR, PUBLIC_DIR, SITE_ROOT } from './lib/dir.js'
 
@@ -18,6 +20,7 @@ const APP_NAME = 'AnyDB',
   BG_COLOR = '#ffffff',
   THEME_COLOR = '#2563EB',
   DEFAULT_LOGO = join(MINIFY_DIR, 'logo.svg'),
+  DEFAULT_LOGO_SM = join(MINIFY_DIR, 'logo_sm.svg'),
   faviconOpt = () => {
     const icon = initFaviconIconSettings(),
       { desktop, touch, webAppManifest } = icon
@@ -47,11 +50,44 @@ const APP_NAME = 'AnyDB',
     await writeFile(out_path, buf)
     return buf.length
   },
-  faviconGen = async (logo_path = DEFAULT_LOGO, out_dir = PUBLIC_DIR) => {
+  faviconGen = async (
+    logo_path = DEFAULT_LOGO,
+    logo_sm_path = DEFAULT_LOGO_SM,
+    out_dir = PUBLIC_DIR
+  ) => {
     const adapter = await getNodeImageAdapter(),
-      master_icon = { icon: await loadAndConvertToSvg(logo_path) },
+      [lg_icon, sm_icon] = await Promise.all([
+        loadAndConvertToSvg(logo_path),
+        loadAndConvertToSvg(logo_sm_path)
+      ]),
+      lg_master = { icon: lg_icon },
+      sm_master = { icon: sm_icon },
       opt = faviconOpt(),
-      file_map = await generateFaviconFiles(master_icon, opt, adapter)
+      [desktop_map, touch_map, manifest_map] = await Promise.all([
+        generateDesktopFaviconFiles(
+          sm_master,
+          opt.icon.desktop,
+          adapter,
+          opt.skipMetadataInjection
+        ),
+        generateTouchIconFiles(
+          lg_master,
+          opt.icon.touch,
+          adapter,
+          opt.skipMetadataInjection
+        ),
+        generateWebAppManifestIconFiles(
+          lg_master,
+          opt.icon.webAppManifest,
+          opt.path,
+          adapter,
+          undefined,
+          undefined,
+          opt.skipMetadataInjection,
+          opt.version
+        )
+      ]),
+      file_map = { ...desktop_map, ...touch_map, ...manifest_map }
     await mkdir(out_dir, { recursive: true })
     const entry_li = Object.entries(file_map),
       res_li = await Promise.all(
@@ -68,10 +104,13 @@ const APP_NAME = 'AnyDB',
 export default faviconGen
 
 if (import.meta.main) {
-  const logo_arg = process.argv[2],
+  const [logo_arg, sm_arg] = process.argv.slice(2),
     logo_path = logo_arg ? resolve(SITE_ROOT, logo_arg) : DEFAULT_LOGO,
-    [res_li] = await faviconGen(logo_path)
+    logo_sm_path = sm_arg ? resolve(SITE_ROOT, sm_arg) : DEFAULT_LOGO_SM,
+    [res_li] = await faviconGen(logo_path, logo_sm_path)
   res_li.forEach(([out_path, bytes]) => {
-    console.log('favicon ' + relative(SITE_ROOT, out_path) + ' (' + bytes + ' B)')
+    console.log(
+      'favicon ' + relative(SITE_ROOT, out_path) + ' (' + bytes + ' B)'
+    )
   })
 }
