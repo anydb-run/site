@@ -38,6 +38,8 @@ onI18n( ( i18n )=>{})
 
 lib
   newEl.js
+
+我的需求是写一个前端组件框架，类似 svelte，面向网页组件（web compent），内置国际化（修改语言不需要刷新），编译期会把 nt 转为数组（用@i18n.site/nt 解析）
 webc
   lang.js
     export default () => {
