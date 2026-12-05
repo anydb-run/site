@@ -31,7 +31,24 @@ export default (lang_hash_li)=>{
   }
   }
 }
+
 onI18n( ( i18n )=>{})
 
-
 语言文件
+
+lib
+  newEl.js
+webc
+  lang.js
+    export default () => {
+      const b = newB()
+      $i18n((select)=>{
+        h2.innerText=select
+      });
+      b.insertBefore(h2)
+      return b
+    }
+  lang
+    i18n
+      zh/_.nt
+        select: 请选择您的语言
